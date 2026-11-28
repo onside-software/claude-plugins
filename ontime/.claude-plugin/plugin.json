@@ -1,0 +1,26 @@
+{
+  "name": "ontime",
+  "version": "2.1.2",
+  "description": "Puts your client work in Claude on the right matter in OnTime's daily review, with one sentence for the bill. Needs the OnTime app on the same computer, Mac or Windows. Nothing is billed until you approve the day in OnTime.",
+  "author": {
+    "name": "OnSide Software, Inc.",
+    "email": "support@onsidesoftware.com",
+    "url": "https://www.onsidesoftware.com"
+  },
+  "homepage": "https://www.onsidesoftware.com/ontime/",
+  "license": "Proprietary",
+  "keywords": [
+    "ontime",
+    "timekeeping",
+    "billing",
+    "legal",
+    "time-entry"
+  ],
+  "displayName": "OnTime",
+  "icon": "./logo.png",
+  "documentationUrl": "https://github.com/onside-software/claude-plugins/blob/main/ontime/README.md",
+  "supportUrl": "https://www.onsidesoftware.com/#contact",
+  "privacyPolicyUrl": "https://www.onsidesoftware.com/privacy/",
+  "termsOfServiceUrl": "https://www.onsidesoftware.com/terms/",
+  "mcpServers": "./server/ontime.mcpb"
+}

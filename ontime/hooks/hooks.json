@@ -1,0 +1,8 @@
+{
+  "description": "Notes when each prompt is sent, so OnTime times the work from it. Only the time is kept, never the prompt. The Mac program runs on a Mac; on Windows it cannot, and the Windows program runs instead.",
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [{ "type": "command", "command": "\"${CLAUDE_PLUGIN_ROOT}/server/mac/ontime-connector\" hook turn-start 2>/dev/null || \"${CLAUDE_PLUGIN_ROOT}/server/windows/ontime-connector.exe\" hook turn-start", "timeout": 5 }] }
+    ]
+  }
+}
