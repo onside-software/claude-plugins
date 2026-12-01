@@ -11,7 +11,7 @@ OnTime records the lawyer's time on this computer and puts it on matters in a da
 
 At the end of every reply that was work for a client matter, call `report_work` once, with:
 
-- **matter**: the matter's number, for example `00251`.
+- **matter**: the matter's number exactly as `find_matter` shows it, for example `00251`. Where `find_matter` shows an ID instead (a matter with no number, or a number shared by two matters), send that ID.
 - **description**: one sentence of the legal work, as it should read on the bill. "Revised the motion to compel to address the new production." Past tense, the work itself.
 
 Do not report work that is not for a client matter (setting up tools, OnTime itself, personal questions). Do not report the same work twice in one reply.
@@ -19,8 +19,9 @@ Do not report work that is not for a client matter (setting up tools, OnTime its
 ## Finding the matter
 
 - Use the matter the lawyer named, or the one this conversation has been about.
-- If you have a client name or words of a caption but not the number, call `find_matter`.
+- If you have a client name or words of a caption but not the number, call `find_matter`. A word of a matter's name is not its number.
 - If you do not know, or `find_matter` finds more than one, **ask the lawyer** before reporting. Never guess a matter: a wrong matter is a billing error.
+- If `report_work` says the number fits more than one matter, nothing was logged: use the number or ID `find_matter` gives for the right one, or ask the lawyer.
 
 ## The description
 

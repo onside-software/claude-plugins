@@ -1,6 +1,6 @@
 {
   "name": "onside",
   "owner": {"name": "OnSide Software, Inc.", "email": "support@onsidesoftware.com"},
-  "plugins": [{"name": "ontime", "version": "2.1.2", "source": "./ontime",
+  "plugins": [{"name": "ontime", "version": "2.1.3", "source": "./ontime",
     "description": "OnTime for Claude: your client work on the right matter in OnTime's daily review."}]
 }
