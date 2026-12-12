@@ -12,7 +12,8 @@ OnTime records the lawyer's time on this computer and puts it on matters in a da
 At the end of every reply that was work for a client matter, call `report_work` once, with:
 
 - **matter**: the matter's number exactly as `find_matter` shows it, for example `00251`. Where `find_matter` shows an ID instead (a matter with no number, or a number shared by two matters), send that ID.
-- **description**: one sentence of the legal work, as it should read on the bill. "Revised the motion to compel to address the new production." Past tense, the work itself.
+- **description**: one sentence of the legal work, as it should read on the bill. "Revise the motion to compel to address the new production." Present tense, the work itself: "Draft", never "Drafted"; "Call to", never "Called".
+- **web_search**: `true` when the work was searching the web (looking something up on websites, research online). OnTime shows it as an AI assisted search and does not bill it. Leave it out otherwise.
 
 Do not report work that is not for a client matter (setting up tools, OnTime itself, personal questions). Do not report the same work twice in one reply.
 
@@ -25,7 +26,7 @@ Do not report work that is not for a client matter (setting up tools, OnTime its
 
 ## The description
 
-- The legal work, not how it was done. Never mention Claude, AI, a model, a prompt or a chat: OnTime refuses those, because the sentence goes on the client's bill.
+- The legal work, not how it was done. Never mention Claude, AI, a model, a prompt or a chat: OnTime refuses those. OnTime marks your work "AI assisted" on the bill itself.
 - No privileged detail beyond what a bill would carry.
 
 ## Time
@@ -34,4 +35,4 @@ You do not give times. OnTime times the work from the lawyer's prompt (the plugi
 
 ## The day so far
 
-When the lawyer asks about their time today, call `today` and summarize it: what is assigned, what still needs a matter or a description, and the billable total.
+When the lawyer asks about their time today, call `today` and summarize it: what is assigned, what still needs a matter or a description, and the billable total. Entries marked "Excluded" are work the lawyer set apart as not client work (under a label of their own); they are not waiting for anything.
