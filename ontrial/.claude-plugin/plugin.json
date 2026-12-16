@@ -1,6 +1,6 @@
 {
   "name": "ontrial",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "OnTrial",
   "description": "Fill in your OnTrial Notebook or Hearing Notebook from your case file, put together your Key Documents, and see what is not ready for trial. Needs a licensed OnTrial notebook and the OnTrial Connector that comes with it.",
   "author": {
@@ -11,7 +11,7 @@
   "homepage": "https://www.onsidesoftware.com/ontrial/",
   "license": "Proprietary",
   "keywords": ["ontrial", "trial-notebook", "litigation", "trial-preparation", "legal"],
-  "icon": "./logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://github.com/onside-software/claude-plugins/blob/main/ontrial/README.md",
   "supportUrl": "https://www.onsidesoftware.com/#contact",
   "privacyPolicyUrl": "https://www.onsidesoftware.com/privacy/",
