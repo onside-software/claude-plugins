@@ -3,7 +3,7 @@
 The marketplace `onside`, from OnSide Software, Inc.
 
 - **[OnTime](ontime/README.md)**: puts your client work in Claude on the right matter in OnTime's daily review. Needs the OnTime app on the same computer (Mac or Windows) and a current OnTime subscription.
-- **[OnTrial](ontrial/README.md)**: fills in your OnTrial Notebook or Hearing Notebook from your case file, one section at a time. Needs a licensed OnTrial notebook and the OnTrial Connector that comes with it.
+- **[OnTrial](ontrial/README.md)**: fills in your OnTrial Notebook or Hearing Notebook from your case file, one section at a time. For OnTrial customers: needs a licensed OnTrial notebook and works with the OnTrial tools they already use in Claude.
 
 In Claude Code: `/plugin install ontime --marketplace onside-software/claude-plugins` (or `ontrial`)
 

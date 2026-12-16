@@ -5,15 +5,15 @@ description: Put together the Key Documents list in a lawyer's OnTrial Notebook 
 
 # Key Documents in an OnTrial notebook
 
-## First, the connector
+## First, the OnTrial tools
 
 This skill is only for an OnTrial notebook. If the user does not have one, it does not apply: help them with what they asked without it, and do not suggest buying anything.
 
-The work is done with the OnTrial Connector's tools. Start with `list_notebooks`. If the user named a folder, pass it, and stay inside that folder: the connector may also reach the files of other clients. If you do not see the tool, search your available tools for the OnTrial Connector before you decide it is missing.
+The work is done with the OnTrial Connector's tools. Start with `list_notebooks`. If the user named a folder, pass it, and stay inside that folder: the connector may also reach the files of other clients. If you do not see the tool, search your available tools for it before you decide it is missing.
 
-If it is missing, tell the user in two or three sentences that this needs the OnTrial Connector, installed and turned on in the Claude app on their computer (Settings, Extensions); that the link to it is in their OnTrial delivery email; and that support@onsidesoftware.com can send it again. Do not change the PDF with another tool: that can break the notebook's buttons and scripts. You may still propose a list in the chat from documents the user attaches.
+If the tools are not available in this conversation, say so in one or two sentences: this works only where the user's OnTrial tools are already running, and OnSide's support (support@onsidesoftware.com) can answer questions about their OnTrial. Do not add, download or set up anything for them. Do not change the PDF with another tool: that can break the notebook's buttons and scripts. You may still propose a list in the chat from documents the user attaches.
 
-If it finds no notebook, ask the user to add the folder that holds their OnTrial notebook and case files, under Notebook folders in the connector's settings.
+If it finds no notebook, ask the user where the notebook is, and whether OnTrial has been given that folder.
 
 ## Propose, then add
 

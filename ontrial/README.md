@@ -7,9 +7,9 @@ No AI is needed to use OnTrial. This plugin is for lawyers who also work in Clau
 ## What you need
 
 - A licensed OnTrial Notebook or Hearing Notebook, from OnSide Software, Inc.: https://www.onsidesoftware.com/ontrial/
-- The OnTrial Connector, installed in the Claude app on your Mac or Windows computer. It is free for licensees, and the link is in your OnTrial delivery email. If you cannot find the email, write to support@onsidesoftware.com. Claude works on the notebook on your computer, not on the iPad.
+- OnTrial's own tools for Claude (the OnTrial Connector), already in use on your Mac or Windows computer. They are separate software from OnSide Software, Inc. for OnTrial customers. This plugin does not include them, add them or set them up. Claude works on the notebook on your computer, not on the iPad.
 
-The plugin is instructions for Claude, plus one page: the checklist Claude shows you for your Key Documents. It installs no program, the page sends nothing to OnSide Software or anyone else, and the plugin does nothing without the connector. Filling in a notebook needs the Professional edition or the Hearing Notebook; with the Standard edition, Claude can read your notebook, find entries, export lists and report what is missing.
+The plugin is instructions for Claude, plus one page: the checklist Claude shows you for your Key Documents. It installs no program, the page sends nothing to OnSide Software or anyone else, and the plugin does nothing in a notebook without OnTrial's tools. Filling in a notebook needs the Professional edition or the Hearing Notebook; with the Standard edition, Claude can read your notebook, find entries, export lists and report what is missing.
 
 ## What it adds to Claude
 
@@ -35,8 +35,8 @@ Claude marks the text it writes from its own judgment DRAFT until you approve it
 
 ## If something does not work
 
-- **Claude says it cannot find the OnTrial Connector:** open the Claude app's Settings, Extensions, and see that the OnTrial Connector is installed and turned on. Then start a new chat.
-- **Claude cannot find your notebook:** in the connector's settings, under **Notebook folders**, choose the folder that holds your notebook and your case files.
+- **Claude says OnTrial's tools are not available:** this plugin cannot work on your notebook in that conversation. Write to support@onsidesoftware.com with any question about your OnTrial.
+- **Claude cannot find your notebook:** tell Claude where it is. OnTrial works only in the folders you have given it.
 - **An entry does not show:** close the notebook in Acrobat or PDF Viewer without saving, and open it again.
 
 ## Privacy
