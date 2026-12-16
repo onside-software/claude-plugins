@@ -9,7 +9,7 @@ No AI is needed to use OnTrial. This plugin is for lawyers who also work in Clau
 - A licensed OnTrial Notebook or Hearing Notebook, from OnSide Software, Inc.: https://www.onsidesoftware.com/ontrial/
 - OnTrial's own tools for Claude (the OnTrial Connector), already in use on your Mac or Windows computer. They are separate software from OnSide Software, Inc. for OnTrial customers. This plugin does not include them, add them or set them up. Claude works on the notebook on your computer, not on the iPad.
 
-The plugin is instructions for Claude, plus one page: the checklist Claude shows you for your Key Documents. It installs no program, the page sends nothing to OnSide Software or anyone else, and the plugin does nothing in a notebook without OnTrial's tools. Filling in a notebook needs the Professional edition or the Hearing Notebook; with the Standard edition, Claude can read your notebook, find entries, export lists and report what is missing.
+The plugin is written instructions for Claude. It contains no program, sends nothing to OnSide Software, and does nothing in a notebook without OnTrial's tools. Filling in a notebook needs the Professional edition or the Hearing Notebook; with the Standard edition, Claude can read your notebook, find entries, export lists and report what is missing.
 
 ## What it adds to Claude
 
