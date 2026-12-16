@@ -1,0 +1,17 @@
+---
+name: recheck-entries
+description: Check Claude's unapproved entries in an OnTrac case again, against the documents as they are now. Use when documents in the matter were added, replaced, amended or moved after Claude filled the case in OnTrac, or when the user asks to check Claude's OnTrac entries again ("the complaint was amended, are the entries still right?"). Changes a value only when the user picks a correction, and approves nothing. Only for OnTrac users. Uses the OnTrac connector's tools.
+---
+
+# Check the open entries again
+
+If the OnTrac connector's tools are missing or will not start, say that this works only in the Claude app on the computer where their OnTrac tools are already running, not in a web browser, and that OnSide's support (support@onsidesoftware.com) can answer questions about their OnTrac. Do not add, download or set up anything for them. Stop.
+
+1. **The matter.** `find_matter`; if more than one fits, show them as choices.
+2. **Which entries.** `tracker_check` lists the drafts still open. Offer every open draft, or one tab. Then `tracker_reaudit` with `all: true` or the `tab`. If OnTrac's window has the matter open for changes, ask the lawyer to quit OnTrac and try again.
+3. **Read them again.** For the rows under `to_read_again`, start the `entry-verifier` agent with only the matter, the tab and those IDs. If the answer has `changed_meanwhile`, run `tracker_reaudit` once more for those rows. A row that rests on the lawyer's own word (`from_lawyer`) has no document to read: leave it out of this step.
+4. **Report.** Show `tracker_report`'s `report` exactly as OnTrac compiled it. Put anything of your own after it, under "Claude's notes (not compiled by OnTrac)", for example which document you think replaced one that is no longer found.
+5. **The list to decide.** First do step 6, so the lawyer gets one list. If any entry, or only its conflict note, no longer matches its source, show those as a numbered list: the entry, its old source, and what the documents say now. For each, the lawyer chooses: correct it from the new document, leave it as it is, or take it out (rows are deleted in OnTrac's window). Make a correction the way the `fill-case` skill enters one, with a new quote and, where the entry has a conflict, the conflict in its new words. Then have the `entry-verifier` agent read the corrected rows and show the report for them again. A corrected row that still says "a source no longer found" rests on another quote that nothing has replaced: find those words in the documents as they are now and quote them, or tell the lawyer what is missing. Approving a row also takes a CONFLICT mark off, so say that first.
+6. **What this check does not cover.** Approved entries are not checked again. Tell the lawyer so every time, then look: with `tracker_report` (`all: true`), find approved rows whose source is the document that changed, and read Case Setup's Case Summary. List any that no longer match, beside what the document says now, for the same choices as in step 5. The report says of an approved entry that its words were found before it was approved, not that they are there today, so read the document. Correcting an approved entry makes it a draft again: say so. If the new paper is itself an event the case does not have (an amended pleading, a supplemental response), offer to add it to the Chronology.
+
+Never change a row to make it pass, and never approve here.
