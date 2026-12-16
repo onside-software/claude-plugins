@@ -1,32 +1,44 @@
 # OnTime for Claude
 
-OnTime keeps a lawyer's billable time. No AI needed: OnTime records and organizes time on its own. This plugin is for firms that also work in Claude. When Claude finishes work for a client matter, it tells OnTime which matter the work was for and gives one sentence describing it for the bill. OnTime puts that time on the matter in the lawyer's daily review. Nothing is billed until the lawyer approves the day in OnTime.
+OnTime keeps a lawyer's billable time. It tracks your billable time, writes draft time entries, and sends the billable time to your billing software when you approve it. This plugin is for lawyers who also work in Claude. When Claude finishes work for a client matter, it tells OnTime which matter the work was for and gives one sentence describing it for the bill. OnTime puts that time on the matter in your daily review. Nothing is billed until you approve the day in OnTime.
 
-Needs the OnTime app, with a current subscription, on the same computer (Mac or Windows). OnTime is sold by OnSide Software, Inc.: https://www.onsidesoftware.com/ontime/
+No AI from outside your computer is needed to use OnTime.
+
+## What you need
+
+- The OnTime app, with a current subscription, on your Mac or Windows computer, from OnSide Software, Inc.: https://www.onsidesoftware.com/ontime/
+- OnTime's own tools for Claude (the OnTime connector), already in use on the same computer. They are separate software from OnSide Software, Inc. for OnTime subscribers. This plugin does not include them, add them or set them up.
+
+The plugin is written instructions for Claude. It contains no program, sends nothing to OnSide Software, and records no time without OnTime's tools.
 
 ## What it adds to Claude
 
-- **The OnTime connector**, a program signed by OnSide Software, Inc. (`server/`, for Mac and for Windows). Its tools:
-  - `status`: whether OnTime is recording on this computer.
-  - `find_matter`: looks up a client matter by number, client or name, in the matter list OnTime keeps from the firm's billing system.
-  - `report_work`: logs that the work just done was for a matter, with one sentence for the bill.
-  - `today`: the lawyer's day so far in OnTime.
-- **A skill** that tells Claude when to report and how. Claude never guesses a matter: if it does not know, it asks the lawyer.
-- **One hook**, when a prompt is sent: it notes the time in OnTime's folder on the computer (`claude-turns.json`, kept 12 hours), so a report is timed from the lawyer's request. Only the time is kept, never the prompt.
+- **Report the work:** at the end of work for a client matter, log it in OnTime on that matter, with one sentence for the bill.
+- **Find the matter:** look up a matter by number, client or name. If Claude is not sure which matter it is, it asks you. It never guesses.
+- **Your day so far:** tell you what is assigned, what still needs a matter or a description, and your billable total.
 
-Works in Claude Code (terminal, editor and the Claude app's Code tab) and in Cowork sessions on the lawyer's computer. For chat in the Claude app, OnSide's license email links to the OnTime connector for the Claude app.
+## Try these
+
+- "Draft the reply letter in the Acme matter, and put the time on it."
+- "Which matter number is Acme v. Doe?"
+- "What does my day look like in OnTime?"
+
+## You stay in charge
+
+Everything Claude reports waits in OnTime's daily review, marked as AI assisted work. You can change it, move it to another matter or take it out. The time is your own measured time, not how long Claude ran. Work that was only a web search is shown and not billed.
 
 ## Install
 
-- In Claude Code, type: `/plugin install ontime --marketplace onside-software/claude-plugins` (Claude Code 2.1.275 or later).
-- In Claude's app or at claude.ai: **Customize**, **Plugins**, **Discover**, then **OnTime** and **Add**.
+In Claude's app or at claude.ai: **Customize**, **Plugins**, **Discover**, then **OnTime** and **Add**.
+
+## If something does not work
+
+- **Claude says OnTime's tools are not available:** this plugin cannot record time in that conversation. OnTime itself goes on keeping your time. Write to support@onsidesoftware.com with any question about your OnTime.
+- **Claude cannot find a matter:** give it the matter number, or open OnTime and see that the matter is in its list.
 
 ## Privacy
 
-- The connector runs only on the lawyer's computer. It reads and writes OnTime's own encrypted records there and makes no network connections. It sends nothing to OnSide Software.
-- It never reads the sign-in for the firm's billing system.
-- What Claude reads through the connector (matter numbers and names, and the day's entries) becomes part of the conversation with Claude, which Anthropic handles under the firm's own agreement with Anthropic.
-- OnSide Software's Privacy Notice: https://www.onsidesoftware.com/privacy/
+This plugin collects nothing and sends nothing to OnSide Software. What Claude reads through OnTime's tools (matter numbers and names, and your day's entries) becomes part of your conversation with Claude, which Anthropic handles under your own agreement with Anthropic. Decide whether using an AI assistant with client information fits your duties of confidentiality. OnSide Software's Privacy Notice: https://www.onsidesoftware.com/privacy/
 
 ## Support
 
