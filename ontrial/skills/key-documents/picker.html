@@ -1,0 +1,170 @@
+<style>
+:where(:root) { color-scheme: light dark; }
+:root {
+  --kd-bg: var(--surface-2, Canvas);
+  --kd-text: var(--text-primary, light-dark(#1c1c1c, #ededed));
+  --kd-muted: var(--text-secondary, light-dark(#636363, #a6a6a6));
+  --kd-rule: var(--border-strong, light-dark(#c4c4c4, #555555));
+  --kd-hover: var(--fill-ghost-hover, light-dark(#f2f2f2, #2c2c2c));
+  --kd-accent: var(--fill-accent, light-dark(#2a6fc9, #6aa5ee));
+  --kd-warn: var(--text-warning, light-dark(#7a4f00, #f0c060));
+  --kd-over: var(--text-danger, light-dark(#a32424, #ff9c94));
+  --kd-font: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+}
+#kd, #kd * { box-sizing: border-box; }
+#kd { max-width: 720px; margin: 0 auto; padding: 16px; font: 400 14px/1.5 var(--kd-font); color: var(--kd-text); }
+#kd .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+#kd .status { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 10px 12px; background: var(--kd-bg); border: 0.5px solid var(--kd-rule); border-radius: 8px; }
+#kd .count { font-weight: 500; }
+#kd .warn { color: var(--kd-warn); }
+#kd .over { color: var(--kd-over); }
+#kd section { margin-top: 24px; }
+#kd .head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 16px; padding-bottom: 6px; border-bottom: 0.5px solid var(--kd-rule); }
+#kd h3 { margin: 0; font-size: 14px; font-weight: 500; color: var(--kd-text); }
+#kd .path, #kd .note { font-size: 12px; color: var(--kd-muted); overflow-wrap: anywhere; }
+#kd .row { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border-radius: 8px; cursor: pointer; }
+#kd .row:hover { background: var(--kd-hover); }
+#kd .row input { flex: none; width: 16px; height: 16px; margin: 3px 0 0; accent-color: var(--kd-accent); cursor: pointer; }
+#kd .text { min-width: 0; }
+#kd .name, #kd .note { display: block; }
+#kd .name { overflow-wrap: anywhere; }
+#kd .off .row { cursor: default; color: var(--kd-muted); }
+#kd .off .row:hover { background: none; }
+#kd .add { display: flex; gap: 8px; margin: 8px 0 0; padding: 0 8px; }
+#kd .add input { flex: 1; min-width: 0; }
+#kd .add input, #kd button, #kd textarea { height: 34px; padding: 0 12px; font: 400 14px/1.4 var(--kd-font); color: var(--kd-text); background: var(--kd-bg); border: 0.5px solid var(--kd-rule); border-radius: 8px; }
+#kd .add input::placeholder { color: var(--kd-muted); opacity: 1; }
+#kd button { cursor: pointer; }
+#kd button:hover { background: var(--kd-hover); }
+#kd :focus-visible { outline: 2px solid var(--kd-accent); outline-offset: 1px; }
+#kd .send { margin-top: 28px; font-weight: 500; }
+#kd .copy { margin-top: 12px; }
+#kd .copy textarea { display: block; width: 100%; height: 200px; margin: 6px 0 8px; padding: 10px 12px; resize: vertical; }
+#kd [hidden] { display: none; }
+</style>
+
+<div id="kd">
+  <h2 class="sr" id="kd-summary"></h2>
+  <div class="status" role="status"><span class="count" id="kd-count"></span><span id="kd-flag"></span></div>
+  <div id="kd-sections"></div>
+  <button type="button" class="send" id="kd-send">Send my selections</button>
+  <div class="copy" id="kd-copy" hidden>
+    <label for="kd-out" class="note">This page is not open inside Claude. Copy this text and paste it into the chat.</label>
+    <textarea id="kd-out" readonly></textarea>
+    <button type="button" id="kd-copybtn">Copy</button>
+  </div>
+</div>
+
+<script type="application/json" id="kd-data">
+{
+  "matter": "MATTER NAME",
+  "limit": 20,
+  "sections": [
+    { "name": "FOLDER NAME", "path": "FOLDER PATH", "docs": [
+      { "name": "RECOMMENDED DOCUMENT", "on": true, "note": "WHY THE JUDGE MAY ASK FOR IT" },
+      { "name": "OPTIONAL DOCUMENT", "on": false }
+    ] }
+  ],
+  "leftOff": [
+    { "name": "DOCUMENT LEFT OFF", "note": "WHY" }
+  ]
+}
+</script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById('kd-data').textContent);
+  var limit = data.limit == null ? 20 : data.limit, ids = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function header(name, path) {
+    var h = el('div', 'head');
+    h.appendChild(el('h3', '', name));
+    if (path) h.appendChild(el('span', 'path', path));
+    return h;
+  }
+  function body(d, id) {
+    var t = el('span', 'text'), n = el('span', 'name', d.name);
+    n.id = id + '-n';
+    t.appendChild(n);
+    if (d.note) { var o = el('span', 'note', d.note); o.id = id + '-o'; t.appendChild(o); }
+    return t;
+  }
+  function row(d) {
+    var id = 'kd-' + (++ids), r = el('label', 'row'), c = el('input');
+    c.type = 'checkbox';
+    c.id = id;
+    c.checked = !!d.on;
+    c.setAttribute('aria-labelledby', id + '-n');
+    if (d.note) c.setAttribute('aria-describedby', id + '-o');
+    r.appendChild(c);
+    r.appendChild(body(d, id));
+    return r;
+  }
+  function names(checked) {
+    return Array.prototype.filter.call($('kd-sections').querySelectorAll('input[type=checkbox]'), function (c) { return c.checked === checked; })
+      .map(function (c) { return $(c.id + '-n').textContent; });
+  }
+  function update() {
+    var n = names(true).length, f = $('kd-flag');
+    $('kd-count').textContent = n + ' selected (limit ' + limit + ')';
+    f.className = n > limit ? 'over' : 'warn';
+    f.textContent = n > limit ? 'Over the limit of ' + limit : n > 12 ? 'More than a dozen: judge may find it harder to use' : '';
+    $('kd-copy').hidden = true;
+  }
+  function prompt() {
+    var list = function (a) { return a.map(function (n) { return '\n- ' + n; }).join(''); };
+    return 'Key Documents selections.\nInclude:' + list(names(true)) + '\nLeave out:' + list(names(false));
+  }
+
+  $('kd-summary').textContent = 'Choose the documents to put on the Key Documents list for ' + data.matter + ', then send your selections.';
+  data.sections.forEach(function (s) {
+    var sec = el('section'), rows = el('div'), form = el('div', 'add'), input = el('input'), add = el('button', '', 'Add');
+    sec.appendChild(header(s.name, s.path));
+    s.docs.forEach(function (d) { rows.appendChild(row(d)); });
+    input.type = 'text';
+    input.placeholder = 'Add a document';
+    input.setAttribute('aria-label', 'Add a document to ' + s.name);
+    add.type = 'button';
+    add.setAttribute('aria-label', 'Add to ' + s.name);
+    form.appendChild(input);
+    form.appendChild(add);
+    function put() {
+      var v = input.value.trim();
+      input.value = '';
+      if (v) { rows.appendChild(row({ name: v, on: true, note: 'Added by you' })); update(); }
+      input.focus();
+    }
+    add.addEventListener('click', put);
+    input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); put(); } });
+    sec.appendChild(rows);
+    sec.appendChild(form);
+    $('kd-sections').appendChild(sec);
+  });
+  if (data.leftOff && data.leftOff.length) {
+    var off = el('section', 'off');
+    off.appendChild(header('Left off: privileged or work product', 'the list is opened in court'));
+    data.leftOff.forEach(function (d) { var r = el('div', 'row'); r.appendChild(body(d, 'kd-' + (++ids))); off.appendChild(r); });
+    $('kd-sections').appendChild(off);
+  }
+  $('kd-sections').addEventListener('change', update);
+  $('kd-send').addEventListener('click', function () {
+    var text = prompt();
+    if (typeof window.sendPrompt === 'function') { window.sendPrompt(text); return; }
+    $('kd-out').value = text;
+    $('kd-copy').hidden = false;
+    $('kd-out').focus();
+    $('kd-out').select();
+  });
+  $('kd-copybtn').addEventListener('click', function () {
+    var b = this, done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    var old = function () { $('kd-out').select(); if (document.execCommand('copy')) done(); };
+    if (navigator.clipboard) navigator.clipboard.writeText($('kd-out').value).then(done, old); else old();
+  });
+  update();
+})();
+</script>

@@ -4,7 +4,7 @@
   "plugins": [
     {"name": "ontime", "version": "2.1.4", "source": "./ontime",
       "description": "OnTime for Claude: your client work on the right matter in OnTime's daily review."},
-    {"name": "ontrial", "version": "1.0.1", "source": "./ontrial",
+    {"name": "ontrial", "version": "1.1.0", "source": "./ontrial",
       "description": "OnTrial for Claude: your trial or hearing notebook, filled in from your case file one section at a time."}
   ]
 }
