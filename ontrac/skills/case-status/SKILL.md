@@ -24,7 +24,7 @@ Answer in this order, and keep it short:
 3. **Orders to check:** each passed compliance date with nothing entered in Complied, what was ordered and of whom. Say "the date has passed and OnTrac shows no compliance entered", not that the party failed to comply.
 4. **Coming up,** with dates. When the Deadlines tab is empty, say that none are entered, not that there are none.
 5. **Discovery still owed,** if asked or in a general report.
-6. **Waiting for approval:** how many of Claude's entries, by tab, and every conflict in full.
+6. **Waiting for approval,** only when there are any: how many of Claude's entries, by tab, and how many of them have a conflict. The notes are beside the entries in OnTrac's To Check; give them only when asked.
 7. **The notebook,** if there is one.
 
 Say where each item comes from (the tab and ID, or the notebook section). Apart from the orders to check, call something late or missing only when OnTrac's or the notebook's own words say so. Close with at most two next steps as choices.

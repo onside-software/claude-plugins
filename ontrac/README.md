@@ -8,12 +8,13 @@ No AI from outside your computer is needed to use OnTrac. This plugin is for law
 
 For every tab, such as the chronology, the discovery requests or the witnesses:
 
-1. Claude reads your documents and puts together a list of what it would enter, each item with its source.
-2. You approve the list, add to it, change it or take items out. Nothing is entered before you say yes.
-3. Claude enters what you approved. OnTrac looks for each quoted source in your document and refuses an entry it cannot find there.
-4. Each entry is checked a second time against its source, and stays marked DRAFT until you approve it.
+1. Claude reads your documents, works out what it would enter, checks each entry against its source and corrects its own mistakes.
+2. You get one list, each item with a box and its source. The verified ones are already ticked. When two documents disagree, the item says so and you choose right there: one version, the other, or both, shown as disputed.
+3. You change what you want and say go. What you ticked is entered, as approved. Nothing is entered before that.
 
-When two documents disagree, Claude shows you both. It takes legal authority only from your documents or a legal research connector you have turned on, never from memory.
+OnTrac looks for each quoted source in your document and refuses an entry it cannot find there.
+
+Claude takes legal authority only from your documents or a legal research connector you have turned on, never from memory.
 
 ## What you need
 
