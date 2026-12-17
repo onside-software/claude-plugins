@@ -6,7 +6,7 @@
       "description": "OnTime for Claude: your client work on the right matter in OnTime's daily review."},
     {"name": "ontrial", "version": "1.1.2", "source": "./ontrial",
       "description": "OnTrial for Claude: your trial or hearing notebook, filled in from your case file one section at a time."},
-    {"name": "ontrac", "version": "1.0.0", "source": "./ontrac",
+    {"name": "onside-ontrac", "version": "1.0.0", "source": "./ontrac",
       "description": "OnTrac for Claude: your case in OnTrac, filled in from your own documents, from lists you approve."}
   ]
 }
