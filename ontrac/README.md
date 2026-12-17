@@ -52,7 +52,9 @@ In Claude's app or at claude.ai: **Customize**, **Plugins**, **Discover**, then 
 
 ## Privacy
 
-This plugin runs nothing and connects to nothing. OnTrac's own tools read and write your OnTrac cases and your matters' folders on your computer, and make no network connections.
+This plugin runs nothing and makes no connection of its own. OnTrac's own tools read and write your OnTrac cases and your matters' folders on your computer, and make no network connections.
+
+If you have turned on a legal research connector in Claude, Claude uses it to check an authority before it is entered: it sends that service the citation, the point it is cited for and words quoted from the authority. With no such connector, nothing is sent and no authority is checked that way.
 
 The plugin sends nothing to OnSide Software. What Claude reads from your cases and documents becomes part of your conversation with Claude, which Anthropic handles under your own agreement with Anthropic. Decide whether using an AI assistant with client information fits your duties of confidentiality. OnSide Software's Privacy Notice: https://www.onsidesoftware.com/privacy/
 
