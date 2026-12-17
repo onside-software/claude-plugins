@@ -41,7 +41,7 @@ The plugin is written instructions for Claude. It contains no program, and it en
 
 ## Install
 
-In Claude's app or at claude.ai: **Customize**, **Plugins**, **Discover**, then **OnTrac by OnSide** and **Add**. You can add it in either place, but it fills a case only in the Claude app on the computer that has OnTrac. Start a new chat there after you add it.
+In Claude's app or at claude.ai: **Customize**, **Plugins**, **Discover**, then **OnTrac**, from OnSide Software, and **Add**. You can add it in either place, but it fills a case only in the Claude app on the computer that has OnTrac. Start a new chat there after you add it.
 
 ## If something does not work
 

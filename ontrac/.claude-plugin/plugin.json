@@ -1,7 +1,7 @@
 {
   "name": "onside-ontrac",
-  "version": "1.0.0",
-  "displayName": "OnTrac by OnSide",
+  "version": "1.0.1",
+  "displayName": "OnTrac",
   "description": "Fills your case in OnTrac from your own documents, one tab at a time. Claude shows you the list with its sources; you approve it, add to it or take items out before anything is entered. Also reports where a case stands and saves drafts in the matter's folder. For OnTrac subscribers: works with the OnTrac app and the OnTrac tools you already use in Claude.",
   "author": {
     "name": "OnSide Software, Inc.",
